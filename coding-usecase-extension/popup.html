@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Coding Use Case Finder</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      width: 280px;
+      background: #fff;
+      color: #111827;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #6366f1, #8b5cf6);
+      padding: 20px;
+      color: #fff;
+      text-align: center;
+    }
+
+    .hero svg {
+      margin-bottom: 8px;
+    }
+
+    .hero h1 {
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .hero p {
+      font-size: 12px;
+      opacity: 0.85;
+      margin-top: 4px;
+      line-height: 1.5;
+    }
+
+    .body {
+      padding: 16px;
+    }
+
+    .api-status {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      margin-bottom: 14px;
+    }
+
+    .api-status.ok {
+      background: #d1fae5;
+      color: #065f46;
+    }
+
+    .api-status.missing {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .dot.green { background: #10b981; }
+    .dot.amber { background: #f59e0b; }
+
+    .instruction {
+      font-size: 13px;
+      color: #4b5563;
+      line-height: 1.6;
+      margin-bottom: 16px;
+    }
+
+    .instruction strong { color: #111827; }
+
+    .open-options {
+      display: block;
+      width: 100%;
+      padding: 10px;
+      background: linear-gradient(135deg, #6366f1, #8b5cf6);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+      transition: opacity 0.15s;
+    }
+
+    .open-options:hover { opacity: 0.9; }
+  </style>
+</head>
+<body>
+  <div class="hero">
+    <svg width="36" height="36" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M24 9L9 16.5 24 24l15-7.5L24 9zM9 31.5L24 39l15-7.5M9 24l15 7.5L39 24" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <h1>Coding Use Case Finder</h1>
+    <p>Discover real-world applications<br>of any coding problem</p>
+  </div>
+
+  <div class="body">
+    <div class="api-status" id="api-status">
+      <div class="dot" id="status-dot"></div>
+      <span id="status-text">Checking API key…</span>
+    </div>
+
+    <p class="instruction">
+      <strong>Select</strong> any coding problem text on a page, then <strong>right-click</strong> and choose
+      <strong>"Find Real-World Use Case"</strong>.
+    </p>
+
+    <button class="open-options" id="open-options-btn">Open Settings</button>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
